@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215934-46B1-WisemanParityPlantedAndLeafChildTreeCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Gus Wiseman asks whether two rooted-tree counts agree for every positive integer $n$. Show that the literal planted count $a_{\\mathrm{pl}}(n)$ equals the leaf-child count $b(n)$ for $n\\ge 2$, that at $n=1$ we have $a_{\\mathrm{pl}}(1)=0$ and $a(1)=b(1)=1$, and that the normalized count satisfies $a(n)=b(n)$ for every $n\\ge 1$.",
+          "title": "Wiseman’s rooted-tree counting question for OEIS A007562",
+          "value": "Relates two classes of unordered rooted trees by a size-preserving bijection and identifies the singleton convention needed for equality at every positive size."
+        },
+        "zh": {
+          "statement": "Gus Wiseman 问两种有根树的计数是否在每个正整数 $n$ 上相等。证明当 $n\\ge 2$ 时，按栽植树定义计数的 $a_{\\mathrm{pl}}(n)$ 等于 $b(n)$。当 $n=1$ 时，$a_{\\mathrm{pl}}(1)=0$ 且 $a(1)=b(1)=1$。对每个 $n\\ge 1$，归一化后的计数满足 $a(n)=b(n)$。",
+          "title": "Wiseman 的 OEIS A007562 有根树计数问题",
+          "value": "用保持顶点数的双射联系两类无序有根树，并明确要使计数对每个正整数都相等所需的单顶点约定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OeisWiki, User:Gus Wiseman, revision 1666467 of 26 August 2025, Open Problems, item A007562.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the counting question. The fixed Trureturing formalization resolves it by reparenting the same vertices and records the literal singleton count.\nGus Wiseman 提出计数问题。Trureturing 的固定版本通过在同一顶点集上重设父节点解决此题，并给出单顶点时按栽植树定义得到的计数。",
+        "revision": "f65c18e9b0985366c1708bd1e5c5b6c6eaf7cefd",
+        "sha256": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9"
+      },
+      "state": "preparing",
+      "target_digest": "396c57944177beb6de2e4fcc4d59816b7adf53018f3c6fb72896070ee1199d56"
+    }
+  }
 }
