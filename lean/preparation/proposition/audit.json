@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton is a rooted tree with a fixed-point parent map. The empty carrier has no distinguished root.",
+      "clause": "tree-carrier",
+      "conclusion": "Reachability connects every vertex to the root. A deepest vertex on an undirected cycle would have two parents, so the actual parent edges give a tree.",
+      "definitions": "The subtype stores a map from the finite vertex type to itself and a distinguished vertex. Isomorphism is a permutation preserving the root and commuting with the parent map.",
+      "dependencies": "This clause uses the finite vertex type, function iteration and permutations provided by Mathlib.",
+      "hypotheses": "The root is fixed by the parent function and every vertex reaches it. These conditions encode a connected rooted tree whose nonroot edges point to their parents.",
+      "nonvacuity": "For every positive size a rooted path gives data whose vertices reach the root under repeated parent steps.",
+      "quantifiers": "For each natural size the root and parent map are fixed in the tree data, and each vertex must have some finite parent-iteration length to the root.",
+      "scope_and_credit": "The finite carrier and root-preserving comparison give a formal model for the rooted trees in Wiseman’s entry and the fixed Blueprint introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root is at depth zero and has no artificial child. The singleton therefore has one vertex at even depth and no internal vertex.",
+      "clause": "depth-and-edges",
+      "conclusion": "The depth test selects exactly the vertices at even edge distance from the plant and root, and the child relation can test immediate leaf children.",
+      "definitions": "Children are nonroot vertices mapped to a given parent. Internal vertices have a child, and edge depth is the first parent-iteration time to the root.",
+      "dependencies": "The minimum is expressed by a natural-number bound on earlier iterates of the same parent map.",
+      "hypotheses": "Reachability gives a least hitting time. The root’s fixed point is omitted from the child relation, so it contributes no extra edge.",
+      "nonvacuity": "In a tree on two vertices the root has one child and their depths are zero and one, so the predicates see the expected edge.",
+      "quantifiers": "Each vertex is tested for even depth using one reaching time and a universal check over all smaller natural times.",
+      "scope_and_credit": "Edge depth interprets Wiseman’s phrase about even distance from the root. The plant and child conventions are made explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On one vertex the ambient quotient has one class. Eligibility decides whether that class contributes to each count.",
+      "clause": "class-count",
+      "conclusion": "The three counts are cardinalities of eligible unordered rooted isomorphism classes at the same vertex size.",
+      "definitions": "The setoid uses a permutation that preserves the root and the whole parent map. The quotient subtype contains classes with an eligible representative.",
+      "dependencies": "The count uses the fixed target’s setoid quotient and natural cardinality. The upstream branch-code quotient agrees by the code equality characterization of rooted isomorphism.",
+      "hypotheses": "Eligibility is preserved by rooted isomorphisms because these preserve actual child edges, internal status and first hitting times to the root.",
+      "nonvacuity": "The carrier and the space of parent maps are finite, and explicit paths and stars give eligible classes at their stated sizes.",
+      "quantifiers": "At every size the cardinality counts each isomorphism class with at least one eligible representative.",
+      "scope_and_credit": "Counting up to rooted isomorphism implements the unlabeled reading of Wiseman’s question. The fixed formalization uses the same equivalence relation on representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one there is no root child, so the literal condition fails. At size two the single edge meets the root condition.",
+      "clause": "literal-planted",
+      "conclusion": "The eligible trees are precisely the literal planted trees with Wiseman’s parity restriction on nonroot nonleaf vertices.",
+      "definitions": "An internal nonroot vertex has one parent edge, so degree two means it has exactly one child. The plant is the root and has one incident child edge.",
+      "dependencies": "The predicate depends on the actual child relation, the root and the minimal even-depth test in the frozen target.",
+      "hypotheses": "The degree requirement is conditional on the vertex being nonroot, internal and at even depth. The root child condition is unconditional.",
+      "nonvacuity": "A path rooted at an endpoint meets the literal planted predicate for every size of at least two vertices.",
+      "quantifiers": "Each tree must have exactly one root child. Every nonroot vertex satisfying the even-depth and internal tests must also have exactly one child.",
+      "scope_and_credit": "The planted and degree restrictions come from Wiseman’s question. The root child convention is explicit in the frozen manuscript and Blueprint Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root has even depth even in the singleton tree. The child uniqueness implication holds there because there are no children.",
+      "clause": "normalized-parity",
+      "conclusion": "Above size one the normalized condition coincides with the literal planted condition. At size one the normalized condition admits the singleton.",
+      "definitions": "The normalized condition is at most one child at each even depth. It uses the same tree model and the same edge depth as the literal condition.",
+      "dependencies": "The normalized predicate uses only the even-depth and child definitions. The fixed Blueprint states the matching parity condition in Definition 1.1.",
+      "hypotheses": "With at least two vertices, reachability supplies a root child. At any internal vertex the definition of internal supplies a child as well.",
+      "nonvacuity": "A rooted path of any positive size satisfies the condition, including the singleton path.",
+      "quantifiers": "For each even-depth vertex, any two children of that vertex must coincide. This includes the root at depth zero.",
+      "scope_and_credit": "The dossier states the OEIS singleton normalization. Blueprint Definition 1.1 records its parity predicate and Theorem 1.11 its role in resolving Wiseman’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the singleton there are no internal vertices. On two vertices the nonroot vertex is a leaf child of the root.",
+      "clause": "immediate-leaf-child",
+      "conclusion": "A tree is eligible precisely when every internal vertex has at least one immediate leaf child.",
+      "definitions": "A vertex is internal when it has some child, and a leaf has no child. The existential witness must satisfy the actual child relation.",
+      "dependencies": "The condition uses child and internal status and descends to the rooted isomorphism quotient.",
+      "hypotheses": "The condition ranges over all vertices, including the root whenever it is internal. Each witness is adjacent as a child of the given vertex.",
+      "nonvacuity": "A star rooted at its center has a leaf child at its only internal vertex whenever there is at least one edge.",
+      "quantifiers": "For every internal vertex there must exist an immediate child that is a leaf. One such child suffices.",
+      "scope_and_credit": "The interpretation of a vertex having a leaf in Wiseman’s entry is recorded as the immediate leaf-child condition in Blueprint Definition 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes size two. The distinct literal and leaf-child counts at one are handled in the singleton conjunct.",
+      "clause": "literal-equality",
+      "conclusion": "The frozen target states equality of the literal planted count and the leaf-child count for every size from two onward.",
+      "definitions": "The two sides are the number of literal planted classes and the number of leaf-child classes on the same finite carrier.",
+      "dependencies": "The obligation uses the previously defined counts. It is the first conjunct of the fixed upstream counting result.",
+      "hypotheses": "The size bound gives a root child in every rooted tree, so at most one child at the root is equivalent here to exactly one.",
+      "nonvacuity": "At size two the single rooted one-edge isomorphism class belongs to both classes, and both sides have examples at every larger size.",
+      "quantifiers": "The equality is universal over natural vertex counts subject to the lower bound of two.",
+      "scope_and_credit": "This is the literal planted reading of the equality question at its valid sizes, as recorded in Blueprint Theorem 1.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal root-child requirement fails on the singleton. The normalized and leaf-child conditions hold on that same tree.",
+      "clause": "singleton-values",
+      "conclusion": "The literal planted count is zero, and both the normalized planted count and the leaf-child count are one.",
+      "definitions": "The ambient singleton quotient has one rooted tree, whose root has no actual child and whose internal-vertex predicate is everywhere false.",
+      "dependencies": "The obligation uses the three count definitions and matches the middle conjunct of the fixed upstream theorem.",
+      "hypotheses": "The three predicates are evaluated at size one. The fixed root is the sole vertex and cannot witness an actual child edge.",
+      "nonvacuity": "The one-vertex tree can be represented by the identity parent function, with the unique vertex as its root.",
+      "quantifiers": "This clause fixes the size at one and conjunctively asserts three specific natural cardinalities.",
+      "scope_and_credit": "This boundary calculation resolves the singleton convention in Wiseman’s equality question and is recorded in Blueprint Theorem 1.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes the singleton with both counts equal to one. The count of trees on an empty carrier is outside this equality obligation.",
+      "clause": "normalized-equality",
+      "conclusion": "The two normalized and leaf-child cardinalities agree at every positive size.",
+      "definitions": "The normalized parity count and the leaf-child count both count eligible rooted isomorphism classes on the same finite carrier.",
+      "dependencies": "The obligation uses the normalized and leaf-child cardinalities, which the fixed upstream result compares using its size-preserving equivalence.",
+      "hypotheses": "The quantifier assumes only positive size. The normalized root condition permits the singleton, and the right side requires an immediate leaf for each internal vertex.",
+      "nonvacuity": "The singleton supplies a class at size one. Endpoint-rooted paths and center-rooted stars supply the two classes at larger sizes.",
+      "quantifiers": "The equality is universal over natural sizes strictly greater than zero, which includes size one.",
+      "scope_and_credit": "This is the all-positive-size interpretation of Wiseman’s A007562 equality under the singleton normalization stated in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb4746c1e2c317059ffc8f3b9897ed169840d044d025419c7d104b9387112ea6",
+  "repository": "lean4human/L4H-20261210-215934-46B1-WisemanParityPlantedAndLeafChildTreeCounts",
+  "reviewer_operation": "site-review-QjYY6hiwTHn8G-0gZ8ur0-iBqPEIowXiilolXnDCUjU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A007562 item in Gus Wiseman’s OeisWiki Open Problems list, revision 1666467, gives two rooted-tree conditions and one equality question. The fixed manuscript and Lean proposition use the same positive vertex size, count the root, quotient by rooted isomorphism, measure depth by edges, and require a leaf adjacent as a child. A nonroot internal vertex has one parent edge, so the original degree-two condition becomes exactly one child when its depth is even. The literal reading of the universal equality fails at one vertex, where the literal planted count is zero and the leaf-child count is one. The frozen target records these boundary values together with the normalized count of one, the literal equality from two vertices, and the normalized equality throughout the positive domain. The fixed dossier identifies the OEIS singleton convention, and Blueprint Theorem 1.11 confirms precisely these obligations as the resolution of that single original question.",
+  "source_digest": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "用保持顶点数的双射联系两类无序有根树，并明确要使计数对每个正整数都相等所需的单顶点约定。"
         }
       },
+      "review": {
+        "boundary_cases": "On one vertex the literal planted condition fails because the root has no actual child. The unique tree satisfies the other two conditions. The literal equality starts at two, the normalized equality starts at one, and the empty size is outside both equality obligations.",
+        "correspondence": {
+          "conclusion": "The literal planted count equals the leaf-child count from size two onward. The singleton counts are zero for the literal planted condition and one for each of the other two conditions. The normalized count equals the leaf-child count at all positive sizes.",
+          "correspondence": "The tree carrier, child and depth definitions, quotient, and three predicate-specific cardinalities implement the frozen assumptions. The final three conjuncts give the literal equality, the singleton values, and the normalized equality in that order.",
+          "definitions": "Finite rooted trees are encoded by a fixed root and a parent map under which every vertex reaches the root. The quotient is by root-preserving parent-map isomorphism. The three counts impose the literal planted, normalized parity, and immediate leaf-child conditions.",
+          "hypotheses": "The two families have the same total number of vertices, including the root. Child order is absent, and the leaf required at an internal vertex is an immediate child. The parity condition uses edge depth from the root.",
+          "reviewer": "site-review-QjYY6hiwTHn8G-0gZ8ur0-iBqPEIowXiilolXnDCUjU",
+          "scope": "The original entry asks one equality question. Its literal planted interpretation has a singleton exception. The frozen target states the valid literal range, the singleton values and the equality for the OEIS normalization. Blueprint Theorem 1.11 records this resolution.",
+          "source_statement": "Gus Wiseman defines a planted count with a degree-two restriction at even-depth nonroot nonleaf vertices and an unlabeled rooted count with a leaf for every nonleaf vertex. The A007562 entry asks one equality question for all sizes."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite vertex types, function iteration, a setoid quotient and natural cardinality. The fixed Trureturing result is cited as prior resolution of the mathematical question.",
+        "domains": "The variable for size ranges over natural numbers. Each vertex type contains exactly that many vertices, and root-preserving permutations identify different labels for the same unordered rooted tree. Each quotient and eligible subclass is finite.",
+        "evidence": {
+          "audit_sha256": "67d3fd090a1db11ce316daf63c34ddee403230cc05d7926d60f070b9061e3e43",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb4746c1e2c317059ffc8f3b9897ed169840d044d025419c7d104b9387112ea6"
+        },
+        "nonvacuity": "A path rooted at an endpoint witnesses the parity class at each positive size and the literal class from size two. A star rooted at its center witnesses the leaf-child class, with the singleton at size one.",
+        "preparer": "site-publication-f65c18e9b0985366c1708bd1e5c5b6c6eaf7cefd",
+        "reviewer": "site-review-QjYY6hiwTHn8G-0gZ8ur0-iBqPEIowXiilolXnDCUjU",
+        "source_sha256": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9",
+        "target_digest": "396c57944177beb6de2e4fcc4d59816b7adf53018f3c6fb72896070ee1199d56"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "f65c18e9b0985366c1708bd1e5c5b6c6eaf7cefd",
         "sha256": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "396c57944177beb6de2e4fcc4d59816b7adf53018f3c6fb72896070ee1199d56"
     }
   }

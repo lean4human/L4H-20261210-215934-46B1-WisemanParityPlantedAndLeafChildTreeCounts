@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All trees have $n$ vertices and are counted up to root-preserving isomorphism, with no order on children.",
+      "id": "tree-carrier",
+      "lean_fragment": "  let Tree (n : ℕ) :=\n    {data : (Fin n → Fin n) × Fin n //\n      data.1 data.2 = data.2 ∧ ∀ v : Fin n, ∃ k : ℕ, (data.1^[k]) v = data.2}\n  let parent (n : ℕ) (T : Tree n) : Fin n → Fin n := T.val.1\n  let root (n : ℕ) (T : Tree n) : Fin n := T.val.2\n  let rootedIso (n : ℕ) (T U : Tree n) : Prop :=\n    ∃ e : Equiv.Perm (Fin n),\n      e (root n T) = root n U ∧ ∀ v, e (parent n T v) = parent n U (e v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Depth is measured in edges from the root. The plant is the root and is included in the vertex count.",
+      "id": "depth-and-edges",
+      "lean_fragment": "  let child (n : ℕ) (T : Tree n) (v u : Fin n) : Prop :=\n    v ≠ root n T ∧ parent n T v = u\n  let internal (n : ℕ) (T : Tree n) (u : Fin n) : Prop :=\n    ∃ v, child n T v u\n  let evenDepth (n : ℕ) (T : Tree n) (v : Fin n) : Prop :=\n    ∃ k : ℕ, Even k ∧ ((parent n T)^[k]) v = root n T ∧\n      ∀ j : ℕ, j < k → ((parent n T)^[j]) v ≠ root n T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All trees have $n$ vertices and are counted up to root-preserving isomorphism, with no order on children.",
+      "id": "class-count",
+      "lean_fragment": "  let count (n : ℕ) (valid : Tree n → Prop) : ℕ :=\n    Nat.card {q : Quotient (treeSetoid n) //\n      ∃ T : Tree n, valid T ∧ Quotient.mk (treeSetoid n) T = q}\n  let plantedCount (n : ℕ) : ℕ := count n (literalPlanted n)\n  let normalizedCount (n : ℕ) : ℕ := count n (normalizedParity n)\n  let leafChildCount (n : ℕ) : ℕ := count n (leafChild n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $a_{\\mathrm{pl}}(n)$ requires the root to have exactly one child and each nonroot, nonleaf vertex of even depth to have degree two in the underlying tree.",
+      "id": "literal-planted",
+      "lean_fragment": "  let literalPlanted (n : ℕ) (T : Tree n) : Prop :=\n    (∃! v, child n T v (root n T)) ∧\n      ∀ u, u ≠ root n T → evenDepth n T u → internal n T u →\n        ∃! v, child n T v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized count $a(n)$ requires each even-depth vertex, including the root, to have at most one child. This includes the singleton under the OEIS convention.",
+      "id": "normalized-parity",
+      "lean_fragment": "  let normalizedParity (n : ℕ) (T : Tree n) : Prop :=\n    ∀ u, evenDepth n T u → ∀ v w, child n T v u → child n T w u → v = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $b(n)$ requires each nonleaf vertex to have at least one immediate child that is a leaf. A leaf is a vertex with no children.",
+      "id": "immediate-leaf-child",
+      "lean_fragment": "  let leafChild (n : ℕ) (T : Tree n) : Prop :=\n    ∀ u, internal n T u → ∃ v, child n T v u ∧ ¬ internal n T v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the literal planted count $a_{\\mathrm{pl}}(n)$ equals the leaf-child count $b(n)$ for $n\\ge 2$",
+      "id": "literal-equality",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n → plantedCount n = leafChildCount n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that at $n=1$ we have $a_{\\mathrm{pl}}(1)=0$ and $a(1)=b(1)=1$",
+      "id": "singleton-values",
+      "lean_fragment": "  (plantedCount 1 = 0 ∧ normalizedCount 1 = 1 ∧ leafChildCount 1 = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the normalized count satisfies $a(n)=b(n)$ for every $n\\ge 1$.",
+      "id": "normalized-equality",
+      "lean_fragment": "  (∀ n : ℕ, 0 < n → normalizedCount n = leafChildCount n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f65c18e9b0985366c1708bd1e5c5b6c6eaf7cefd",
+  "reading": {
+    "en": {
+      "contribution": "The target gives equality for the literal planted count from two vertices onward. On one vertex the literal count is zero and each of the other counts is one. The normalized parity count agrees with the leaf-child count at every positive size.",
+      "credit": "Gus Wiseman posed the question in the A007562 entry of his OeisWiki Open Problems list, in the revision dated August 26, 2025. Trureturing supplied the formal resolution recorded as Theorem 1.11 of its Blueprint.",
+      "motivation": "Gus Wiseman asks whether counting planted trees with an even-depth degree restriction gives the same sequence as counting unordered rooted trees in which every internal vertex has an immediate leaf child.",
+      "statement": "Gus Wiseman asks whether two rooted-tree counts agree for every positive integer $n$. Show that the literal planted count $a_{\\mathrm{pl}}(n)$ equals the leaf-child count $b(n)$ for $n\\ge 2$, that at $n=1$ we have $a_{\\mathrm{pl}}(1)=0$ and $a(1)=b(1)=1$, and that the normalized count satisfies $a(n)=b(n)$ for every $n\\ge 1$.",
+      "title": "Wiseman’s rooted-tree counting question for OEIS A007562"
+    },
+    "zh": {
+      "contribution": "命题给出从两个顶点起按栽植树定义的计数等式。单顶点时按栽植树定义的计数为零，其余两个计数均为一。每个正顶点数上，归一化偶深度计数等于叶子子节点计数。",
+      "credit": "Gus Wiseman 在 OeisWiki 用户页的开放问题列表中提出 A007562 问题，所核修订版日期为 2025 年 8 月 26 日。Trureturing 给出了形式化解答，载于 Blueprint 定理 1.11。",
+      "motivation": "Gus Wiseman 问两类无序有根树的计数是否对每个大小都相等。一类是满足偶数深度度数限制的栽植树，另一类要求每个内部顶点至少有一个直接子节点是叶子。",
+      "statement": "Gus Wiseman 问两种有根树的计数是否在每个正整数 $n$ 上相等。证明当 $n\\ge 2$ 时，按栽植树定义计数的 $a_{\\mathrm{pl}}(n)$ 等于 $b(n)$。当 $n=1$ 时，$a_{\\mathrm{pl}}(1)=0$ 且 $a(1)=b(1)=1$。对每个 $n\\ge 1$，归一化后的计数满足 $a(n)=b(n)$。",
+      "title": "Wiseman 的 OEIS A007562 有根树计数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215934-46B1-WisemanParityPlantedAndLeafChildTreeCounts",
+  "review_scope": {
+    "boundary_cases": "On one vertex the literal planted condition fails because the root has no actual child. The unique tree satisfies the other two conditions. The literal equality starts at two, the normalized equality starts at one, and the empty size is outside both equality obligations.",
+    "correspondence": {
+      "conclusion": "The literal planted count equals the leaf-child count from size two onward. The singleton counts are zero for the literal planted condition and one for each of the other two conditions. The normalized count equals the leaf-child count at all positive sizes.",
+      "correspondence": "The tree carrier, child and depth definitions, quotient, and three predicate-specific cardinalities implement the frozen assumptions. The final three conjuncts give the literal equality, the singleton values, and the normalized equality in that order.",
+      "definitions": "Finite rooted trees are encoded by a fixed root and a parent map under which every vertex reaches the root. The quotient is by root-preserving parent-map isomorphism. The three counts impose the literal planted, normalized parity, and immediate leaf-child conditions.",
+      "hypotheses": "The two families have the same total number of vertices, including the root. Child order is absent, and the leaf required at an internal vertex is an immediate child. The parity condition uses edge depth from the root.",
+      "reviewer": "site-review-QjYY6hiwTHn8G-0gZ8ur0-iBqPEIowXiilolXnDCUjU",
+      "scope": "The original entry asks one equality question. Its literal planted interpretation has a singleton exception. The frozen target states the valid literal range, the singleton values and the equality for the OEIS normalization. Blueprint Theorem 1.11 records this resolution.",
+      "source_statement": "Gus Wiseman defines a planted count with a degree-two restriction at even-depth nonroot nonleaf vertices and an unlabeled rooted count with a leaf for every nonleaf vertex. The A007562 entry asks one equality question for all sizes."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite vertex types, function iteration, a setoid quotient and natural cardinality. The fixed Trureturing result is cited as prior resolution of the mathematical question.",
+    "domains": "The variable for size ranges over natural numbers. Each vertex type contains exactly that many vertices, and root-preserving permutations identify different labels for the same unordered rooted tree. Each quotient and eligible subclass is finite.",
+    "nonvacuity": "A path rooted at an endpoint witnesses the parity class at each positive size and the literal class from size two. A star rooted at its center witnesses the leaf-child class, with the singleton at size one.",
+    "preparer": "site-publication-f65c18e9b0985366c1708bd1e5c5b6c6eaf7cefd",
+    "reviewer": "site-review-QjYY6hiwTHn8G-0gZ8ur0-iBqPEIowXiilolXnDCUjU",
+    "source_sha256": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9",
+    "target_digest": "396c57944177beb6de2e4fcc4d59816b7adf53018f3c6fb72896070ee1199d56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OeisWiki, User:Gus Wiseman, revision 1666467 of 26 August 2025, Open Problems, item A007562.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the counting question. The fixed Trureturing formalization resolves it by reparenting the same vertices and records the literal singleton count.\nGus Wiseman 提出计数问题。Trureturing 的固定版本通过在同一顶点集上重设父节点解决此题，并给出单顶点时按栽植树定义得到的计数。",
+    "revision": "f65c18e9b0985366c1708bd1e5c5b6c6eaf7cefd",
+    "sha256": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9"
+  },
+  "source_digest": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9",
+  "sources": {
+    "README.md": {
+      "sha256": "d6965311ae068f7b747b5f8aa91bfb87d409c9c0e7a15fe348d9c6b371b072d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Tree (n : ℕ) :=\n    {data : (Fin n → Fin n) × Fin n //\n      data.1 data.2 = data.2 ∧ ∀ v : Fin n, ∃ k : ℕ, (data.1^[k]) v = data.2}\n  let parent (n : ℕ) (T : Tree n) : Fin n → Fin n := T.val.1\n  let root (n : ℕ) (T : Tree n) : Fin n := T.val.2\n  let rootedIso (n : ℕ) (T U : Tree n) : Prop :=\n    ∃ e : Equiv.Perm (Fin n),\n      e (root n T) = root n U ∧ ∀ v, e (parent n T v) = parent n U (e v)\n  let treeSetoid (n : ℕ) : Setoid (Tree n) :=\n    { r := rootedIso n\n      iseqv := by\n        constructor\n        · intro T\n          exact ⟨Equiv.refl _, rfl, fun _ => rfl⟩\n        · intro T U h\n          change rootedIso n T U at h\n          obtain ⟨e, hr, hp⟩ := h\n          refine ⟨e.symm, e.symm_apply_eq.mpr hr.symm, ?_⟩\n          intro v\n          apply e.injective\n          calc\n            e (e.symm (parent n U v)) = parent n U v := e.apply_symm_apply _\n            _ = parent n U (e (e.symm v)) :=\n              congrArg (parent n U) (e.apply_symm_apply v).symm\n            _ = e (parent n T (e.symm v)) := (hp (e.symm v)).symm\n        · intro T U S hTU hUS\n          change rootedIso n T U at hTU\n          change rootedIso n U S at hUS\n          obtain ⟨e, heRoot, heParent⟩ := hTU\n          obtain ⟨f, hfRoot, hfParent⟩ := hUS\n          refine ⟨e.trans f, ?_, ?_⟩\n          · exact (congrArg f heRoot).trans hfRoot\n          · intro v\n            exact (congrArg f (heParent v)).trans (hfParent (e v)) }\n  let child (n : ℕ) (T : Tree n) (v u : Fin n) : Prop :=\n    v ≠ root n T ∧ parent n T v = u\n  let internal (n : ℕ) (T : Tree n) (u : Fin n) : Prop :=\n    ∃ v, child n T v u\n  let evenDepth (n : ℕ) (T : Tree n) (v : Fin n) : Prop :=\n    ∃ k : ℕ, Even k ∧ ((parent n T)^[k]) v = root n T ∧\n      ∀ j : ℕ, j < k → ((parent n T)^[j]) v ≠ root n T\n  let literalPlanted (n : ℕ) (T : Tree n) : Prop :=\n    (∃! v, child n T v (root n T)) ∧\n      ∀ u, u ≠ root n T → evenDepth n T u → internal n T u →\n        ∃! v, child n T v u\n  let normalizedParity (n : ℕ) (T : Tree n) : Prop :=\n    ∀ u, evenDepth n T u → ∀ v w, child n T v u → child n T w u → v = w\n  let leafChild (n : ℕ) (T : Tree n) : Prop :=\n    ∀ u, internal n T u → ∃ v, child n T v u ∧ ¬ internal n T v\n  let count (n : ℕ) (valid : Tree n → Prop) : ℕ :=\n    Nat.card {q : Quotient (treeSetoid n) //\n      ∃ T : Tree n, valid T ∧ Quotient.mk (treeSetoid n) T = q}\n  let plantedCount (n : ℕ) : ℕ := count n (literalPlanted n)\n  let normalizedCount (n : ℕ) : ℕ := count n (normalizedParity n)\n  let leafChildCount (n : ℕ) : ℕ := count n (leafChild n)\n  (∀ n : ℕ, 2 ≤ n → plantedCount n = leafChildCount n) ∧\n  (plantedCount 1 = 0 ∧ normalizedCount 1 = 1 ∧ leafChildCount 1 = 1) ∧\n  (∀ n : ℕ, 0 < n → normalizedCount n = leafChildCount n)\n",
+    "state": "preparing",
+    "target_digest": "396c57944177beb6de2e4fcc4d59816b7adf53018f3c6fb72896070ee1199d56"
+  },
+  "target_id": "proposition"
+}
